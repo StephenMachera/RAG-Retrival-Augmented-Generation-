@@ -1,54 +1,65 @@
-# 🚀 Retrieval-Augmented Generation (RAG) Learning Journey
+# RAG Learning Journey
 
-Welcome to my step-by-step engineering roadmap to mastering Retrieval-Augmented Generation (RAG). This repository documents my progression from core mathematical and machine learning prerequisites up to production-grade architectures.
+A structured, project-based path through Retrieval-Augmented Generation (RAG) — from embedding fundamentals to advanced, research-grade architectures. This repo documents my progress, code, and experiments as I build a solid, ML-grounded understanding of RAG.
 
-The goal of this project is to move past treating AI frameworks as "black boxes" and instead deeply understand data ingestion, vector geometry, semantic retrieval, and prompt orchestration.
+## Why this repo exists
 
----
+Most RAG tutorials teach you to wire together an embedding model, a vector database, and an LLM call without explaining *why* any of it works. This journey goes deeper — treating RAG as an applied ML discipline: understanding embeddings, retrieval algorithms, evaluation methodology, and failure modes, not just the plumbing.
 
-## 🛠️ Tech Stack & Workspace
+## Roadmap
 
-- **IDE:** VS Code
-- **Language:** Python 3.11+
-- **Environment Management:** Pipenv (`Pipfile`, `Pipfile.lock`)
-- **Core ML Libraries:** PyTorch, Transformers (Hugging Face)
-- **Orchestration & Storage:** (To be populated in later phases—e.g., LlamaIndex/LangChain, ChromaDB)
+| Phase | Topic | Status |
+|-------|-------|--------|
+| 0 | Refresher — vectors, cosine similarity, embedding intuition | ✅ Done |
+| 1 | Embeddings & Semantic Search | 🔄 In progress |
+| 2 | Vector Databases & Retrieval at Scale | ⬜ Not started |
+| 3 | Generation & Prompting | ⬜ Not started |
+| 4 | Evaluation & Improvement | ⬜ Not started |
+| 5 | Advanced RAG Architectures | ⬜ Not started |
+| — | Final Project | ⬜ Not started |
 
----
+Each phase pairs core concepts with a hands-on mini-project before moving to the next.
 
-## 🗺️ The Roadmap Scorecard
+## Repo structure
 
-### 🟩 Phase 0: Foundations & Vector Refresher (Current Phase)
-*Focus: Removing friction by cementing the core mathematical and spatial concepts behind semantic search.*
-- [ ] Understand dot products, vector norms, and the **Cosine Similarity** formula.
-- [ ] Develop spatial intuition for high-dimensional text embeddings.
-- [ ] Understand how transformer layers create contextualized token representations.
-- [ ] Apply **Mean Pooling** manually to extract sentence-level tensors.
-- [ ] **Exercise:** Write a raw PyTorch script to extract embeddings using Hugging Face models and manually compute cosine similarity scores between similar and unrelated sentences.
+```
+rag-learning-journey/
+├── phase0-refresher/       # Vector math, embedding intuition, warm-up exercise
+├── phase1-embeddings/      # Semantic search from scratch (NumPy) + sentence-transformers
+├── phase2-vector-db/       # FAISS, HNSW, hybrid search (BM25 + vectors)
+├── phase3-generation/      # End-to-end RAG pipeline with prompt design
+├── phase4-evaluation/      # Retrieval/generation metrics, re-ranking, query transforms
+├── phase5-advanced/        # Agentic RAG, Graph RAG experiments
+├── final-project/          # Capstone combining all phases
+└── README.md
+```
 
-### ⬜ Phase 1: Ingestion, Chunking, & Parsing
-*Focus: Building robust pipelines to handle messy real-world documents.*
-- [ ] Learn document parsing strategies for different file types (PDF, Markdown, TXT).
-- [ ] Master text chunking mechanics: sliding windows, token-based chunking, and semantic chunking.
-- [ ] Abstract the raw pooling layer code into a reusable embedding module.
+## Tech stack
 
-### ⬜ Phase 2: Vector Databases & Storage
-*Focus: Managing memory at scale.*
-- [ ] Transition from memory-resident lists to specialized vector stores (e.g., ChromaDB, FAISS).
-- [ ] Understand vector indexing methodologies (HNSW, IVF) and metadata filtering.
-- [ ] Implement CRUD operations inside a local vector database.
+- **Language:** Python
+- **Embeddings:** sentence-transformers (MiniLM, BGE, E5)
+- **Vector search:** NumPy (from scratch) → FAISS → Chroma/Qdrant
+- **Keyword search:** rank_bm25
+- **LLM:** Claude API, OpenAI
+- **Evaluation:** custom metrics (recall@k, precision@k, NDCG) + LLM-as-judge for faithfulness/relevance
 
-### ⬜ Phase 3: Retrieval Optimization & Reranking
-*Focus: Maximizing context quality before it hits the LLM.*
-- [ ] Isolate and debug retrieval accuracy using similarity scoring thresholds.
-- [ ] Implement advanced retrieval techniques (e.g., Query Rewriting, Cross-Encoder Reranking).
+## Getting started
 
-### ⬜ Phase 4: Prompt Augmentation & Generation
-*Focus: The final synthesis.*
-- [ ] Connect the dynamic retrieval pipeline to a Large Language Model (local via Ollama or cloud via OpenAI/Anthropic APIs).
-- [ ] Design robust system prompts that strictly constrain the model to the retrieved context (preventing hallucinations).
+```bash
+git clone https://github.com/stephen-nyansoho-machera/RAG-Retrival-Augmented-Generation-.git
+cd rag-learning-journey
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
 
-### ⬜ Phase 5: Evaluation & Production Engineering
-*Focus: Testing and scaling.*
-- [ ] Quantify RAG performance using validation frameworks (e.g., Ragas, TruLens).
-- [ ] Set up clean logging, error handling, and latency optimizations.
+Each phase folder contains its own notes and runnable scripts — see the README inside each for specifics.
+
+## Progress notes
+
+I'm logging key takeaways, experiment results, and before/after evaluation numbers as I go, mainly inside each phase folder. The goal by the end is a final project with real data, a proper evaluation suite, and at least one advanced retrieval technique — something that stands on its own as a portfolio piece.
+
+## Author
+
+**Stephen Nyansoho Machera**
+Computer Science student specializing in Machine Learning.
