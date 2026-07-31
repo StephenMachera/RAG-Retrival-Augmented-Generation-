@@ -8,6 +8,10 @@ torch = "*"
 transformers = "*"
 ipykernel = "*"
 sentence-transformers = "*"
+numpy = "*"
+pypdf = "*"
+pandas = "*"
+langchain-text-splitters = "*"
 
 [dev-packages]
 
