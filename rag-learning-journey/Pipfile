@@ -12,6 +12,8 @@ numpy = "*"
 pypdf = "*"
 pandas = "*"
 langchain-text-splitters = "*"
+faiss-cpu = "*"
+rank-bm25 = "*"
 
 [dev-packages]
 
